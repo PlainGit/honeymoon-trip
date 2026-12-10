@@ -39,5 +39,37 @@ footer{text-align:center;color:var(--muted);font:italic 17px Georgia,serif;paddi
 <section class="day"><div class="date"><b>11</b>DEC · FRI</div><article class="card"><h2>집으로</h2><div class="place">ZURICH ✈ DEPARTURE</div><ul><li>체크아웃 및 공항 이동</li><li>취리히 출국</li></ul></article></section>
 <footer>“The best part of every journey is sharing it with you.”</footer>
 </main>
+<canvas id="snow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10"></canvas>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('snow'), x = c.getContext('2d');
+  let w, h;
+  const resize = () => { w = c.width = c.clientWidth; h = c.height = c.clientHeight; };
+  resize();
+  addEventListener('resize', resize);
+  const flakes = Array.from({length: 80}, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    r: Math.random() * 2.5 + 1, v: Math.random() * 0.8 + 0.4,
+    p: Math.random() * 6.28
+  }));
+  (function draw() {
+    x.clearRect(0, 0, w, h);
+    x.fillStyle = 'rgba(255,255,255,.9)';
+    x.shadowColor = 'rgba(70,110,140,.7)';
+    x.shadowBlur = 4;
+    for (const f of flakes) {
+      f.y += f.v;
+      f.p += 0.01;
+      f.x += Math.sin(f.p) * 0.4;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      x.beginPath();
+      x.arc(f.x, f.y, f.r, 0, 6.28);
+      x.fill();
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
 </body>
 </html>
